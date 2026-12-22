@@ -62,8 +62,17 @@ public class ProgressBar extends JSlider {
             while (running && clip1 != null && clip1.isOpen()) {
 
                 if (!isDragging) {
-                    long pos = clip1.getMicrosecondPosition();
                     long len = clip1.getMicrosecondLength();
+                    long total = clip1.getMicrosecondPosition();
+
+                    // lagu habis (tanpa looping): balik ke awal
+                    if (!clip1.isRunning() && Math.abs(total - len) < 100_000) {
+                        clip1.setMicrosecondPosition(0);
+                        total = 0;
+                    }
+
+                    // saat looping posisi terus bertambah, jadi ambil sisa baginya
+                    long pos = total % len;
 
                     int value = (int) ((pos * 100) / len);
                     SwingUtilities.invokeLater(() -> {
