@@ -16,7 +16,7 @@ public class GUI extends JFrame implements ActionListener {
 	Clip clip;
 	JFrame frame;
 	JButton [] functionButton = new JButton [6];
-	JButton playButton, resetButton, backButton, quitButton, stopButton, infoButton;
+	JButton playButton, resetButton, backButton, quitButton, stopButton, infoButton, myLibraryButton;
 	JPanel panel;
 	JPanel panel1;
 	JLabel mainbg;
@@ -265,6 +265,14 @@ public class GUI extends JFrame implements ActionListener {
 		settingButton.addActionListener(this);
 		settingButton.setBorderPainted(false);
 
+		myLibraryButton = new JButton("LIBRARY");
+		myLibraryButton.setBounds(360, 415, 75, 50);
+		myLibraryButton.setBackground(Color.black);
+		myLibraryButton.setForeground(Color.white);
+		myLibraryButton.setFont(new Font("Arial", Font.BOLD, 11));
+		myLibraryButton.setFocusable(false);
+		myLibraryButton.addActionListener(this);
+
 
 		mainbg.add(jenis1);
 		mainbg.add(jenis2);
@@ -280,6 +288,7 @@ public class GUI extends JFrame implements ActionListener {
 		mainbg.add(backButton);
 		mainbg.add(settingButton);
 		mainbg.add(infoButton);
+		mainbg.add(myLibraryButton);
 		mainbg.add(panel);
 		mainbg.setVisible(true);
 		frame.setVisible(true);	
@@ -362,6 +371,12 @@ public class GUI extends JFrame implements ActionListener {
 		
 		if (e.getSource() == settingButton) {
 		    new SettingsWindow(this);
+		    return;
+		}
+		if (e.getSource() == myLibraryButton) {
+		    if (clip != null) clip.stop();
+		    frame.setVisible(false);
+		    new MusicLibraryWindow(this).setVisible(true);
 		    return;
 		}
 			else if (e.getSource()==jenis2) {
